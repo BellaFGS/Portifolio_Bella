@@ -356,11 +356,18 @@ if (certificatesList) {
 // CARROSSEL DE EXPERIÊNCIAS
 // ==============================
 
+
+// ==============================
+// CARROSSEL DE EXPERIÊNCIAS
+// ==============================
+
 const journeyCarousel = document.querySelector('.journey-carousel');
 
 if (journeyCarousel) {
     const journeyTrack = journeyCarousel.querySelector('.journey-track');
-    const journeyTabs = journeyCarousel.querySelectorAll('.journey-tab');
+
+    // CORREÇÃO: os filtros estão fora do .journey-carousel.
+    const journeyTabs = document.querySelectorAll('.journey-tab');
 
     const prevButton = journeyCarousel.querySelector('.journey-prev');
     const nextButton = journeyCarousel.querySelector('.journey-next');
@@ -419,7 +426,6 @@ if (journeyCarousel) {
 
             const card = cards[activeIndex];
 
-            // Calcula a posição horizontal sem movimentar a página.
             const scrollPosition =
                 card.offsetLeft -
                 (journeyTrack.clientWidth - card.offsetWidth) / 2;
@@ -480,6 +486,7 @@ if (journeyCarousel) {
             updateJourneyState();
         }
 
+        // Navegação do carrossel
         prevButton.addEventListener('click', () => {
             goToJourneyCard(activeIndex - 1);
         });
@@ -488,6 +495,7 @@ if (journeyCarousel) {
             goToJourneyCard(activeIndex + 1);
         });
 
+        // Filtros de experiências
         journeyTabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 journeyTabs.forEach(item => {
@@ -500,6 +508,7 @@ if (journeyCarousel) {
             });
         });
 
+        // Atualização do indicador durante a rolagem manual
         let scrollTimeout;
 
         journeyTrack.addEventListener('scroll', () => {
@@ -536,10 +545,11 @@ if (journeyCarousel) {
             }, 80);
         });
 
-        // Inicialização sem deslocar a página.
+        // Inicialização
         filterJourney('todos');
     }
 }
+
 
 
 // ==============================
