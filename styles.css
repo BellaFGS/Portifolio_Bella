@@ -169,429 +169,64 @@ img { display: block; max-width: 100%; }
 /* ==============================
    EXPERIENCIAS
    ============================== */
-
-
-
-/* ==============================
-   TRAJETÓRIA - CARROSSEL CENTRAL
-============================== */
-
-.journey-section {
-    border-top: 1px solid var(--line);
-}
-
-/* ABAS */
-
-.journey-tabs {
-    display: flex;
-    gap: 7px;
-    margin-top: -13px;
-    margin-bottom: 28px;
-}
-
-.journey-tab {
-    border: 0;
-    background: transparent;
-    padding: 7px 13px;
-    color: var(--muted);
-    font: 9px var(--mono);
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.journey-tab:hover,
-.journey-tab.is-active {
-    background: var(--yellow);
-    color: var(--ink);
-    border-radius: 12px;
-}
-
-/* ==============================
-   ÁREA PRINCIPAL
-============================== */
-
-.journey-carousel {
-    position: relative;
-    width: 100%;
-    padding: 25px 0 55px;
-    overflow: hidden;
-}
-
-/* ==============================
-   FAIXA DE CARTÕES
-============================== */
-
-.journey-track {
-    display: grid;
-    grid-auto-flow: column;
-
-    /* Aumenta a largura dos cards */
-    grid-auto-columns: min(82%, 560px);
-
-    gap: 30px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    padding: 20px calc((100% - min(82%, 560px)) / 2) 30px;
-
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    overscroll-behavior-inline: contain;
-
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-}
-
-.journey-track::-webkit-scrollbar {
-    display: none;
-}
-
-/* ==============================
-   CARTÕES
-============================== */
-
-.journey-card {
-    position: relative;
-
-    width: 100%;
-    height: 520px;
-    min-height: 0;
-
-    box-sizing: border-box;
-    padding: 25px 26px 20px;
-
-    display: flex;
-    flex-direction: column;
-
-    background: var(--panel);
-    border: 1px solid var(--line);
-
-    /* Scroll interno */
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-
-    opacity: 0.35;
-    transform: scale(0.88);
-
-    transition:
-        transform 0.4s ease,
-        opacity 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
-
-    /* Aparência da barra de rolagem */
-    scrollbar-width: thin;
-    scrollbar-color: var(--yellow) transparent;
-}
-
-/* Scrollbar - Chrome, Edge e Safari */
-
-.journey-card::-webkit-scrollbar {
-    width: 5px;
-}
-
-.journey-card::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.journey-card::-webkit-scrollbar-thumb {
-    background: var(--yellow);
-    border-radius: 10px;
-}
-
-/* ==============================
-   CARTÃO CENTRAL EM DESTAQUE
-============================== */
-
-.journey-card.is-centered {
-    opacity: 1;
-    transform: scale(1);
-
-    border-color: var(--yellow);
-
-    /* Sombra para destacar o cartão ativo */
-    box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.45),
-        0 0 25px rgba(255, 213, 64, 0.08);
-}
-
-/* ==============================
-   MARCADOR
-============================== */
-
-.card-marker {
-    position: absolute;
-    left: 16px;
-    top: 20px;
-
-    color: var(--yellow);
-    font-size: 10px;
-}
-
-.card-marker.yellow {
-    color: var(--yellow-2);
-}
-
-/* ==============================
-   INFORMAÇÕES
-============================== */
-
-.journey-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-
-    padding-left: 16px;
-
-    color: var(--muted);
-    font: 9px var(--mono);
-}
-
-.journey-meta span:last-child {
-    text-align: right;
-}
-
-.journey-card h3 {
-    font-size: 20px;
-    letter-spacing: -0.05em;
-    margin: 31px 0 12px;
-}
-
-.journey-card p {
-    color: var(--muted);
-    font-size: 11px;
-
-    max-width: 470px;
-
-    margin: 0;
-    line-height: 1.6;
-}
-
-.journey-card h4 {
-    font-size: 13px;
-    margin: 17px 0 8px;
-}
-
-.journey-card .muted {
-    font-size: 10px;
-}
-
-.card-divider {
-    border-top: 1px solid var(--line);
-    margin-top: 20px;
-}
-
-/* ==============================
-   RODAPÉ DO CARTÃO
-============================== */
-
-.journey-footer {
-    border-top: 1px solid var(--line);
-    margin-top: 22px;
-    padding-top: 10px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    color: var(--muted);
-    font: 9px var(--mono);
-}
-
-.journey-footer span {
-    color: var(--yellow);
-}
-
-.journey-footer img {
-    max-width: 55px;
-    max-height: 35px;
-    object-fit: contain;
-}
-
-/* ==============================
-   SETAS DE NAVEGAÇÃO
-============================== */
-
-.journey-nav {
-    position: absolute;
-    top: 45%;
-    z-index: 5;
-
-    width: 46px;
-    height: 46px;
-
-    display: grid;
-    place-items: center;
-
-    border: 1px solid var(--line);
-    border-radius: 50%;
-
-    background: var(--panel);
-    color: var(--yellow);
-
-    font-size: 16px;
-    cursor: pointer;
-
-    transition: 0.25s ease;
-}
-
-.journey-nav:hover:not(:disabled) {
-    background: var(--yellow);
-    color: var(--ink);
-    transform: scale(1.1);
-}
-
-.journey-nav:disabled {
-    opacity: 0.2;
-    cursor: default;
-}
-
-.journey-prev {
-    left: 8px;
-}
-
-.journey-next {
-    right: 8px;
-}
-
-/* ==============================
-   INDICADORES
-============================== */
-
-.journey-indicators {
-    position: absolute;
-    bottom: 8px;
-    left: 0;
-    right: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-}
-
-.journey-dot {
-    width: 9px;
-    height: 9px;
-
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-
-    background: var(--muted);
-    opacity: 0.35;
-
-    cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.journey-dot.is-active {
-    width: 25px;
-    border-radius: 10px;
-
-    background: var(--yellow);
-    opacity: 1;
-}
-
-/* ==============================
-   TELAS GRANDES
-============================== */
+.journey-section {border-top: 1px solid var(--line);}
+.journey-tabs {display: flex; gap: 7px; margin-top: -13px; margin-bottom: 28px;}
+.journey-tab {border: 0; background: transparent; padding: 7px 13px; color: var(--muted); font: 9px var(--mono); cursor: pointer; transition: 0.2s ease;}
+.journey-tab:hover, .journey-tab.is-active {background: var(--yellow); color: var(--ink); border-radius: 12px;}
+.journey-carousel {position: relative; width: 100%; padding: 25px 0 55px; overflow: hidden;}
+.journey-track {display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 560px); gap: 30px; overflow-x: auto; overflow-y: hidden; padding: 20px calc((100% - min(82%, 560px)) / 2) 30px; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-inline: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;}
+.journey-track::-webkit-scrollbar {display: none;}
+.journey-card {position: relative; width: 100%; height: 520px; min-height: 0; box-sizing: border-box; padding: 25px 26px 20px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); overflow-x: hidden; overflow-y: auto; scroll-snap-align: center; scroll-snap-stop: always; opacity: 0.35; transform: scale(0.88); transition: transform 0.4s ease, opacity 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease; scrollbar-width: thin; scrollbar-color: var(--yellow) transparent;}
+.journey-card::-webkit-scrollbar {width: 5px;}
+.journey-card::-webkit-scrollbar-track {background: transparent;}
+.journey-card::-webkit-scrollbar-thumb {background: var(--yellow); border-radius: 10px;}
+.journey-card.is-centered {opacity: 1; transform: scale(1); border-color: var(--yellow); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(255, 213, 64, 0.08);}
+.card-marker {position: absolute; left: 16px; top: 20px; color: var(--yellow); font-size: 10px;}
+.card-marker.yellow {color: var(--yellow-2);}
+.journey-meta {display: flex; justify-content: space-between; gap: 10px; padding-left: 16px; color: var(--muted); font: 9px var(--mono);}
+.journey-meta span:last-child {text-align: right;}
+.journey-card h3 {font-size: 20px; letter-spacing: -0.05em; margin: 31px 0 12px;}
+.journey-card p {color: var(--muted); font-size: 11px; max-width: 470px; margin: 0; line-height: 1.6;}
+.journey-card h4 {font-size: 13px; margin: 17px 0 8px;}
+.journey-card .muted {font-size: 10px;}
+.card-divider {border-top: 1px solid var(--line); margin-top: 20px;}
+.journey-footer {border-top: 1px solid var(--line); margin-top: 22px; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font: 9px var(--mono);}
+.journey-footer span {color: var(--yellow);}
+.journey-footer img {max-width: 55px; max-height: 35px; object-fit: contain;}
+.journey-nav {position: absolute; top: 45%; z-index: 5; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--yellow); font-size: 16px; cursor: pointer; transition: 0.25s ease;}
+.journey-nav:hover:not(:disabled) {background: var(--yellow); color: var(--ink); transform: scale(1.1);}
+.journey-nav:disabled {opacity: 0.2; cursor: default;}
+.journey-prev {left: 8px;}
+.journey-next {right: 8px;}
+.journey-indicators {position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 9px;}
+.journey-dot {width: 9px; height: 9px; padding: 0; border: none; border-radius: 50%; background: var(--muted); opacity: 0.35; cursor: pointer; transition: 0.25s ease;}
+.journey-dot.is-active {width: 25px; border-radius: 10px; background: var(--yellow); opacity: 1;}
 
 @media (min-width: 1500px) {
-    .journey-track {
-        grid-auto-columns: min(82%, 620px);
-        padding-inline: calc((100% - min(82%, 620px)) / 2);
-        gap: 35px;
-    }
-
-    .journey-card {
-        height: 540px;
-        padding: 30px;
-    }
+    .journey-track {grid-auto-columns: min(82%, 620px); padding-inline: calc((100% - min(82%, 620px)) / 2); gap: 35px;}
+    .journey-card {height: 540px; padding: 30px;}
 }
-
-/* ==============================
-   TABLETS
-============================== */
 
 @media (max-width: 900px) {
-    .journey-track {
-        grid-auto-columns: 85%;
-        padding-inline: 7.5%;
-        gap: 20px;
-    }
-
-    .journey-card {
-        height: 520px;
-        padding: 24px 22px;
-    }
-
-    .journey-nav {
-        width: 40px;
-        height: 40px;
-    }
+    .journey-track {grid-auto-columns: 85%; padding-inline: 7.5%; gap: 20px;}
+    .journey-card {height: 520px; padding: 24px 22px;}
+    .journey-nav {width: 40px; height: 40px;}
 }
-
-/* ==============================
-   CELULARES
-============================== */
 
 @media (max-width: 600px) {
-    .journey-carousel {
-        padding-top: 15px;
-    }
-
-    .journey-track {
-        grid-auto-columns: 88%;
-        padding: 15px 6% 25px;
-        gap: 15px;
-    }
-
-    .journey-card {
-        height: 540px;
-        padding: 22px 19px;
-        transform: scale(0.94);
-    }
-
-    .journey-card.is-centered {
-        transform: scale(1);
-    }
-
-    .journey-meta {
-        font-size: 8px;
-    }
-
-    .journey-nav {
-        width: 36px;
-        height: 36px;
-        font-size: 13px;
-    }
-
-    .journey-prev {
-        left: 2px;
-    }
-
-    .journey-next {
-        right: 2px;
-    }
+    .journey-carousel {padding-top: 15px;}
+    .journey-track {grid-auto-columns: 88%; padding: 15px 6% 25px; gap: 15px;}
+    .journey-card {height: 540px; padding: 22px 19px; transform: scale(0.94);}
+    .journey-card.is-centered {transform: scale(1);}
+    .journey-meta {font-size: 8px;}
+    .journey-nav {width: 36px; height: 36px; font-size: 13px;}
+    .journey-prev {left: 2px;}
+    .journey-next {right: 2px;}
 }
 
-/* ==============================
-   ACESSIBILIDADE
-============================== */
-
 @media (prefers-reduced-motion: reduce) {
-    .journey-track {
-        scroll-behavior: auto;
-    }
-
-    .journey-card {
-        transition: none;
-    }
+    .journey-track {scroll-behavior: auto;}
+    .journey-card {transition: none;}
 }
 
 
@@ -641,11 +276,13 @@ img { display: block; max-width: 100%; }
    ============================== */
 
 .site-footer { background: var(--ink); border-top: 1px solid var(--line); padding: 33px 0 34px; }
-.footer-inner { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 30px; align-items: start; }
+.footer-inner { display: flex; flex-direction: column; gap: 30px; align-items: start;  }
+.footer-inner .footer-inner-container { display: flex; justify-content: space-between; align-items: center; width: 100%;}
+
 .footer-inner > p { font: 10px var(--mono); color: var(--muted); margin: 3px 0 0; }
-.footer-links { display: flex; gap: 24px; justify-content: center; font: 10px var(--mono); color: var(--muted); }
-.footer-links a:hover { color: var(--yellow); }
-.footer-inner > small { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font: 9px var(--mono); }
+.footer-links { display: flex; gap: 24px; align-items: center; justify-content: center; font: 10px var(--mono); color: var(--muted); }
+.footer-links a img:hover { opacity: 0.7; transition: all 0.2s; }
+.footer-inner > small { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font: 9px var(--mono); width: 100%;  }
 .footer-inner > small span { color: var(--yellow); }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -654,47 +291,10 @@ img { display: block; max-width: 100%; }
 .projects-footnote-gif { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; overflow: hidden; border-radius: 12px; flex-shrink: 0; }
 .projects-footnote-gif img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-.download-cv {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    padding: 11px 17px;
-
-    border: 1px solid var(--yellow);
-    border-radius: 6px;
-
-    background: transparent;
-    color: var(--yellow);
-
-    font: 10px var(--mono);
-    text-decoration: none;
-
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.download-cv:hover {
-    background: var(--yellow);
-    color: var(--ink);
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 5px 18px rgba(255, 213, 64, 0.15);
-}
-
-.download-cv svg {
-    flex-shrink: 0;
-    transition: transform 0.25s ease;
-}
-
-.download-cv:hover svg {
-    transform: translateY(2px);
-}
+.download-cv {display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 17px; border: 1px solid var(--yellow); border-radius: 6px; background: transparent; color: var(--yellow); font: 10px var(--mono); text-decoration: none; transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;}
+.download-cv:hover {background: var(--yellow); color: var(--ink); transform: translateY(-2px); box-shadow: 0 5px 18px rgba(255, 213, 64, 0.15);}
+.download-cv svg {flex-shrink: 0; transition: transform 0.25s ease;}
+.download-cv:hover svg {transform: translateY(2px);}
 
 
 
