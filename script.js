@@ -53,19 +53,6 @@ filterButtons.forEach((button) => {
 });
 
 
-// ==============================
-// ABAS DA JORNADA
-// ==============================
-
-document.querySelectorAll('.journey-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-        document.querySelectorAll('.journey-tab').forEach((item) => {
-            item.classList.remove('is-active');
-        });
-
-        tab.classList.add('is-active');
-    });
-});
 
 
 // ==============================
@@ -89,6 +76,66 @@ const observer = new IntersectionObserver(
 document.querySelectorAll('.reveal').forEach((element) => {
     observer.observe(element);
 });
+
+
+/* ==============================
+   PROJETOS - VER MAIS / ESCONDER
+   ============================== */
+const toggleProjectsButton = document.getElementById("toggle-projects");
+const PROJECTS_LIMIT = 3;
+
+let selectedFilter = "all";
+let showAllProjects = false;
+
+function updateProjects() {
+  // Seleciona apenas os projetos correspondentes ao filtro
+  const filteredProjects = Array.from(projectCards).filter(card => {
+    return selectedFilter === "all" ||
+      card.dataset.category === selectedFilter;
+  });
+
+  // Controla a quantidade de projetos exibidos
+  filteredProjects.forEach((card, index) => {
+    const shouldShow = showAllProjects || index < PROJECTS_LIMIT;
+
+    card.classList.toggle("is-hidden", !shouldShow);
+  });
+
+  // Atualiza o botão
+  if (filteredProjects.length <= PROJECTS_LIMIT) {
+    toggleProjectsButton.classList.add("is-hidden");
+  } else {
+    toggleProjectsButton.classList.remove("is-hidden");
+    toggleProjectsButton.textContent = showAllProjects
+      ? "ESCONDER"
+      : "VER MAIS";
+  }
+}
+
+// Alterna entre exibir todos ou somente os três primeiros
+toggleProjectsButton.addEventListener("click", () => {
+  showAllProjects = !showAllProjects;
+  updateProjects();
+});
+
+// Gerencia os filtros
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    // Atualiza o filtro selecionado
+    filterButtons.forEach(btn => btn.classList.remove("is-active"));
+    button.classList.add("is-active");
+
+    selectedFilter = button.dataset.filter;
+
+    // Reinicia a exibição
+    showAllProjects = false;
+
+    updateProjects();
+  });
+});
+
+// Inicialização
+updateProjects();
 
 
 // ==============================
@@ -441,6 +488,200 @@ if (certificatesList) {
     // Renderização inicial
     renderCertificates();
 }
+
+
+/* ==============================
+   TRAJETÓRIA - CARROSSEL
+   ============================== */
+
+const journeyCarousel = document.querySelector('.journey-carousel');
+
+if (journeyCarousel) {
+
+    const journeyTrack = journeyCarousel.querySelector('.journey-track');
+    const journeyTabs = document.querySelectorAll('.journey-tab');
+    const prevButton = journeyCarousel.querySelector('.journey-prev');
+    const nextButton = journeyCarousel.querySelector('.journey-next');
+    const indicators = journeyCarousel.querySelector('.journey-indicators');
+
+    const allJourneyCards = Array.from(
+        journeyTrack.querySelectorAll('.journey-card')
+    );
+
+    let visibleCards = [...allJourneyCards];
+    let activeIndex = 0;
+
+    // Retorna os cartões atualmente visíveis
+    function getVisibleCards() {
+        return Array.from(
+            journeyTrack.querySelectorAll('.journey-card')
+        );
+    }
+
+    // Atualiza cartão central e indicadores
+    function updateJourneyState() {
+
+        const cards = getVisibleCards();
+
+        cards.forEach((card, index) => {
+            card.classList.toggle('is-centered', index === activeIndex);
+        });
+
+        indicators.querySelectorAll('.journey-dot').forEach((dot, index) => {
+            dot.classList.toggle('is-active', index === activeIndex);
+
+            dot.setAttribute(
+                'aria-current',
+                index === activeIndex ? 'true' : 'false'
+            );
+        });
+
+        prevButton.disabled = activeIndex === 0;
+        nextButton.disabled = activeIndex === cards.length - 1;
+    }
+
+    // Centraliza um cartão
+    function goToJourneyCard(index, smooth = true) {
+
+        const cards = getVisibleCards();
+
+        if (!cards.length) return;
+
+        activeIndex = Math.max(
+            0,
+            Math.min(index, cards.length - 1)
+        );
+
+        cards[activeIndex].scrollIntoView({
+            behavior: smooth ? 'smooth' : 'instant',
+            block: 'nearest',
+            inline: 'center'
+        });
+
+        updateJourneyState();
+    }
+
+    // Cria os indicadores
+    function createJourneyIndicators() {
+
+        indicators.innerHTML = '';
+
+        visibleCards.forEach((card, index) => {
+
+            const dot = document.createElement('button');
+
+            dot.type = 'button';
+            dot.className = 'journey-dot';
+
+            dot.setAttribute(
+                'aria-label',
+                `Ir para experiência ${index + 1}`
+            );
+
+            dot.addEventListener('click', () => {
+                goToJourneyCard(index);
+            });
+
+            indicators.appendChild(dot);
+        });
+    }
+
+    // Atualiza o carrossel de acordo com o filtro
+    function filterJourney(category) {
+
+        visibleCards = allJourneyCards.filter(card => {
+            return category === 'todos' ||
+                card.dataset.category === category;
+        });
+
+        // Remove cartões do DOM sem perder os originais
+        journeyTrack.innerHTML = '';
+
+        visibleCards.forEach(card => {
+            journeyTrack.appendChild(card);
+        });
+
+        activeIndex = 0;
+
+        createJourneyIndicators();
+
+        if (visibleCards.length) {
+            goToJourneyCard(0, false);
+        }
+
+        prevButton.disabled = true;
+        nextButton.disabled = visibleCards.length <= 1;
+    }
+
+    // Navegação pelas setas
+    prevButton.addEventListener('click', () => {
+        goToJourneyCard(activeIndex - 1);
+    });
+
+    nextButton.addEventListener('click', () => {
+        goToJourneyCard(activeIndex + 1);
+    });
+
+    // Filtros
+    journeyTabs.forEach(tab => {
+
+        tab.addEventListener('click', () => {
+
+            journeyTabs.forEach(item => {
+                item.classList.remove('is-active');
+            });
+
+            tab.classList.add('is-active');
+
+            filterJourney(tab.dataset.category);
+        });
+    });
+
+    // Identifica o cartão mais próximo do centro durante a rolagem
+    let scrollTimeout;
+
+    journeyTrack.addEventListener('scroll', () => {
+
+        clearTimeout(scrollTimeout);
+
+        scrollTimeout = setTimeout(() => {
+
+            const cards = getVisibleCards();
+
+            if (!cards.length) return;
+
+            const trackCenter =
+                journeyTrack.getBoundingClientRect().left +
+                journeyTrack.clientWidth / 2;
+
+            let closestIndex = 0;
+            let closestDistance = Infinity;
+
+            cards.forEach((card, index) => {
+
+                const rect = card.getBoundingClientRect();
+                const cardCenter = rect.left + rect.width / 2;
+
+                const distance = Math.abs(
+                    trackCenter - cardCenter
+                );
+
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    closestIndex = index;
+                }
+            });
+
+            activeIndex = closestIndex;
+            updateJourneyState();
+
+        }, 80);
+    });
+
+    // Inicialização
+    filterJourney('todos');
+}
+
 
 const contactEmail = document.querySelector('#contact-email');
 
