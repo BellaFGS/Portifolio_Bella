@@ -57,19 +57,18 @@ img { display: block; max-width: 100%; }
 .text-link { color: var(--paper); font-size: 11px; border-bottom: 1px solid #606168; padding-bottom: 3px; }
 .text-link span { color: var(--yellow); font-size: 16px; margin-left: 6px; }
 .hero-art { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-.hero-art img { width: min(100%, 470px); height: 360px; object-fit: contain; object-position: center; filter: saturate(0.96); }
+.hero-art img { width: 70%; height: auto; object-fit: contain; object-position: center; filter: saturate(0.96); }
 .hero-art p { margin: 8px 0 0; color: var(--paper); font: 11px var(--mono); transform: rotate(-3deg); }
-.sunburst { position: absolute; color: var(--yellow); font-size: 26px; top: 16%; left: 22%; animation: pulse 3s ease-in-out infinite; }
 .ticker { height: 40px; display: flex; align-items: center; overflow: hidden; background: var(--yellow); color: var(--ink); font: 10px var(--mono); white-space: nowrap; }
 
 /* ==============================
    SOBRE MIM
    ============================== */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 110px; align-items: center; border-top: 1px solid var(--line); }
-.about-art { position: relative; max-width: 500px; }
-.image-frame { background: var(--purple); overflow: hidden; aspect-ratio: 1 / 1; }
-.image-frame img { width: 100%; height: 100%; object-fit: cover; }
-.sticker { position: absolute; right: -16px; bottom: 15px; background: var(--yellow); color: var(--ink); padding: 8px 13px; font: 10px var(--mono); line-height: 1.1; transform: rotate(-4deg); box-shadow: 6px 7px 0 rgba(17, 18, 21, 0.5); }
+.about-art { position: relative; max-width: 400px; }
+.image-frame { background: var(--purple); overflow: hidden; aspect-ratio: 2 / 3; }
+.image-frame img { width: 100%; height: 100%; filter: drop-shadow(-12px 14px 0px #FAC73F); }
+.sticker { position: absolute; right: -40px; bottom: 15px; background: rgb(255, 56, 89); color: var(--ink); padding: 8px 13px; font: 10px var(--mono); line-height: 1.1; transform: rotate(-4deg); box-shadow: 6px 7px 0 rgba(17, 18, 21, 0.5); }
 .sticker span { float: right; font-size: 18px; margin-left: 10px; }
 .about-copy { max-width: 550px; }
 .about h2, .section-heading h2 { font-size: clamp(38px, 4.2vw, 64px); line-height: 0.93; letter-spacing: -0.07em; margin: 0 0 25px; font-weight: 600; }
@@ -156,6 +155,11 @@ img { display: block; max-width: 100%; }
 .team-member strong { font-size: 0.75rem; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 .team-member small { font-size: 0.68rem; opacity: 0.55; }
 
+.projects-actions { display: flex; justify-content: center; margin-top: 35px; }
+.projects-toggle { border: 1px solid var(--yellow); background: transparent; color: var(--yellow); padding: 12px 28px; font: 10px var(--mono); letter-spacing: 1px; cursor: pointer; transition: all 0.25s ease; }
+.projects-toggle:hover { background: var(--yellow); color: var(--ink); transform: translateY(-2px); }
+.projects-toggle.is-hidden { display: none; }
+
 @media (max-width: 768px) { .project-card { height: 540px; } }
 @media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr; } }
 
@@ -166,22 +170,430 @@ img { display: block; max-width: 100%; }
    EXPERIENCIAS
    ============================== */
 
-.journey-section { border-top: 1px solid var(--line); }
-.journey-tabs { display: flex; gap: 7px; margin-top: -13px; margin-bottom: 28px; }
-.journey-tab { border: 0; background: transparent; padding: 7px 13px; color: var(--muted); font: 9px var(--mono); cursor: pointer; }
-.journey-tab.is-active { background: var(--yellow); color: var(--ink); border-radius: 12px; }
-.journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.journey-card { position: relative; background: var(--panel); border: 1px solid var(--line); padding: 25px 24px 18px; min-height: 310px; }
-.card-marker { position: absolute; left: 16px; top: 20px; color: var(--yellow); font-size: 10px; }
-.card-marker.yellow { color: var(--yellow-2); }
-.journey-meta { display: flex; justify-content: space-between; padding-left: 16px; color: var(--muted); font: 9px var(--mono); }
-.journey-card h3 { font-size: 20px; letter-spacing: -0.05em; margin: 31px 0 12px; }
-.journey-card p { color: var(--muted); font-size: 11px; max-width: 470px; margin: 0; line-height: 1.6; }
-.journey-card h4 { font-size: 13px; margin: 17px 0 8px; }
-.journey-card .muted { font-size: 10px; }
-.card-divider { border-top: 1px solid var(--line); margin-top: 20px; }
-.journey-footer { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font: 9px var(--mono); }
-.journey-footer span:last-child { color: var(--yellow); font-size: 16px; }
+
+
+/* ==============================
+   TRAJETÓRIA - CARROSSEL CENTRAL
+============================== */
+
+.journey-section {
+    border-top: 1px solid var(--line);
+}
+
+/* ABAS */
+
+.journey-tabs {
+    display: flex;
+    gap: 7px;
+    margin-top: -13px;
+    margin-bottom: 28px;
+}
+
+.journey-tab {
+    border: 0;
+    background: transparent;
+    padding: 7px 13px;
+    color: var(--muted);
+    font: 9px var(--mono);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.journey-tab:hover,
+.journey-tab.is-active {
+    background: var(--yellow);
+    color: var(--ink);
+    border-radius: 12px;
+}
+
+/* ==============================
+   ÁREA PRINCIPAL
+============================== */
+
+.journey-carousel {
+    position: relative;
+    width: 100%;
+    padding: 25px 0 55px;
+    overflow: hidden;
+}
+
+/* ==============================
+   FAIXA DE CARTÕES
+============================== */
+
+.journey-track {
+    display: grid;
+    grid-auto-flow: column;
+
+    /* Aumenta a largura dos cards */
+    grid-auto-columns: min(82%, 560px);
+
+    gap: 30px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 20px calc((100% - min(82%, 560px)) / 2) 30px;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-inline: contain;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.journey-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==============================
+   CARTÕES
+============================== */
+
+.journey-card {
+    position: relative;
+
+    width: 100%;
+    height: 520px;
+    min-height: 0;
+
+    box-sizing: border-box;
+    padding: 25px 26px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+
+    /* Scroll interno */
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+
+    opacity: 0.35;
+    transform: scale(0.88);
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+
+    /* Aparência da barra de rolagem */
+    scrollbar-width: thin;
+    scrollbar-color: var(--yellow) transparent;
+}
+
+/* Scrollbar - Chrome, Edge e Safari */
+
+.journey-card::-webkit-scrollbar {
+    width: 5px;
+}
+
+.journey-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.journey-card::-webkit-scrollbar-thumb {
+    background: var(--yellow);
+    border-radius: 10px;
+}
+
+/* ==============================
+   CARTÃO CENTRAL EM DESTAQUE
+============================== */
+
+.journey-card.is-centered {
+    opacity: 1;
+    transform: scale(1);
+
+    border-color: var(--yellow);
+
+    /* Sombra para destacar o cartão ativo */
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(255, 213, 64, 0.08);
+}
+
+/* ==============================
+   MARCADOR
+============================== */
+
+.card-marker {
+    position: absolute;
+    left: 16px;
+    top: 20px;
+
+    color: var(--yellow);
+    font-size: 10px;
+}
+
+.card-marker.yellow {
+    color: var(--yellow-2);
+}
+
+/* ==============================
+   INFORMAÇÕES
+============================== */
+
+.journey-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-left: 16px;
+
+    color: var(--muted);
+    font: 9px var(--mono);
+}
+
+.journey-meta span:last-child {
+    text-align: right;
+}
+
+.journey-card h3 {
+    font-size: 20px;
+    letter-spacing: -0.05em;
+    margin: 31px 0 12px;
+}
+
+.journey-card p {
+    color: var(--muted);
+    font-size: 11px;
+
+    max-width: 470px;
+
+    margin: 0;
+    line-height: 1.6;
+}
+
+.journey-card h4 {
+    font-size: 13px;
+    margin: 17px 0 8px;
+}
+
+.journey-card .muted {
+    font-size: 10px;
+}
+
+.card-divider {
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+}
+
+/* ==============================
+   RODAPÉ DO CARTÃO
+============================== */
+
+.journey-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    padding-top: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--muted);
+    font: 9px var(--mono);
+}
+
+.journey-footer span {
+    color: var(--yellow);
+}
+
+.journey-footer img {
+    max-width: 55px;
+    max-height: 35px;
+    object-fit: contain;
+}
+
+/* ==============================
+   SETAS DE NAVEGAÇÃO
+============================== */
+
+.journey-nav {
+    position: absolute;
+    top: 45%;
+    z-index: 5;
+
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 50%;
+
+    background: var(--panel);
+    color: var(--yellow);
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.journey-nav:hover:not(:disabled) {
+    background: var(--yellow);
+    color: var(--ink);
+    transform: scale(1.1);
+}
+
+.journey-nav:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+.journey-prev {
+    left: 8px;
+}
+
+.journey-next {
+    right: 8px;
+}
+
+/* ==============================
+   INDICADORES
+============================== */
+
+.journey-indicators {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+
+.journey-dot {
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: var(--muted);
+    opacity: 0.35;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.journey-dot.is-active {
+    width: 25px;
+    border-radius: 10px;
+
+    background: var(--yellow);
+    opacity: 1;
+}
+
+/* ==============================
+   TELAS GRANDES
+============================== */
+
+@media (min-width: 1500px) {
+    .journey-track {
+        grid-auto-columns: min(82%, 620px);
+        padding-inline: calc((100% - min(82%, 620px)) / 2);
+        gap: 35px;
+    }
+
+    .journey-card {
+        height: 540px;
+        padding: 30px;
+    }
+}
+
+/* ==============================
+   TABLETS
+============================== */
+
+@media (max-width: 900px) {
+    .journey-track {
+        grid-auto-columns: 85%;
+        padding-inline: 7.5%;
+        gap: 20px;
+    }
+
+    .journey-card {
+        height: 520px;
+        padding: 24px 22px;
+    }
+
+    .journey-nav {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ==============================
+   CELULARES
+============================== */
+
+@media (max-width: 600px) {
+    .journey-carousel {
+        padding-top: 15px;
+    }
+
+    .journey-track {
+        grid-auto-columns: 88%;
+        padding: 15px 6% 25px;
+        gap: 15px;
+    }
+
+    .journey-card {
+        height: 540px;
+        padding: 22px 19px;
+        transform: scale(0.94);
+    }
+
+    .journey-card.is-centered {
+        transform: scale(1);
+    }
+
+    .journey-meta {
+        font-size: 8px;
+    }
+
+    .journey-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .journey-prev {
+        left: 2px;
+    }
+
+    .journey-next {
+        right: 2px;
+    }
+}
+
+/* ==============================
+   ACESSIBILIDADE
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-track {
+        scroll-behavior: auto;
+    }
+
+    .journey-card {
+        transition: none;
+    }
+}
+
 
 /* ==============================
    CERTIFICADOS
@@ -242,6 +654,49 @@ img { display: block; max-width: 100%; }
 .projects-footnote-gif { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; overflow: hidden; border-radius: 12px; flex-shrink: 0; }
 .projects-footnote-gif img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+.download-cv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 17px;
+
+    border: 1px solid var(--yellow);
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--yellow);
+
+    font: 10px var(--mono);
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.download-cv:hover {
+    background: var(--yellow);
+    color: var(--ink);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 18px rgba(255, 213, 64, 0.15);
+}
+
+.download-cv svg {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.download-cv:hover svg {
+    transform: translateY(2px);
+}
+
+
 
 /* ==============================
    RESPONSIVIDADE
@@ -279,7 +734,6 @@ img { display: block; max-width: 100%; }
   .hero-art { min-height: 270px; }
   .hero-art img { height: 260px; width: 100%; object-position: center; }
   .hero-art p { font-size: 9px; margin-top: -1px; }
-  .sunburst { top: 5%; left: 17%; font-size: 18px; }
   .ticker { height: 35px; font-size: 8px; }
   .ticker-track { gap: 32px; }
   .section-pad { padding-block: 64px; }
