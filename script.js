@@ -218,105 +218,71 @@ if (certificatesList) {
     );
 
     const yearFilters = document.querySelectorAll('.year-filter');
-    const pageNumbers = document.getElementById('cert-page-numbers');
+    const toggleCertificatesButton = document.getElementById(
+        'toggle-certificates'
+    );
 
-    const certificatesPrevButton = document.getElementById('cert-prev');
-    const certificatesNextButton = document.getElementById('cert-next');
+    const CERTIFICATES_LIMIT = 4;
 
-    const certificatesPerPage = 6;
-
-    let currentPage = 1;
     let selectedYear = 'all';
+    let showAllCertificates = false;
 
     let filteredCertificates = [...allCertificates];
 
-    function filterCertificates() {
-        if (selectedYear === 'all') {
-            filteredCertificates = [...allCertificates];
-        } else {
-            filteredCertificates = allCertificates.filter(certificate => {
-                const year = certificate
-                    .querySelector('time')
-                    ?.textContent.trim();
+    function updateCertificates() {
+        // Filtra os certificados pelo ano selecionado
+        filteredCertificates = allCertificates.filter(certificate => {
+            if (selectedYear === 'all') {
+                return true;
+            }
 
-                return year === selectedYear;
-            });
-        }
+            const year = certificate
+                .querySelector('time')
+                ?.textContent.trim();
 
-        currentPage = 1;
-        renderCertificates();
-    }
-
-    function renderCertificates() {
-        const start = (currentPage - 1) * certificatesPerPage;
-        const end = start + certificatesPerPage;
-
-        allCertificates.forEach(certificate => {
-            certificate.style.display = 'none';
+            return year === selectedYear;
         });
 
+        // Controla a quantidade de certificados exibidos
         filteredCertificates.forEach((certificate, index) => {
-            if (index >= start && index < end) {
-                certificate.style.display = '';
+            const shouldShow =
+                showAllCertificates || index < CERTIFICATES_LIMIT;
+
+            certificate.style.display = shouldShow ? '' : 'none';
+        });
+
+        // Esconde certificados que não correspondem ao filtro
+        allCertificates.forEach(certificate => {
+            if (!filteredCertificates.includes(certificate)) {
+                certificate.style.display = 'none';
             }
         });
 
-        renderPagination();
-        updateCertificateButtons();
+        updateCertificateButton();
     }
 
-    function renderPagination() {
-        if (!pageNumbers) return;
+    function updateCertificateButton() {
+        if (!toggleCertificatesButton) return;
 
-        pageNumbers.innerHTML = '';
+        // Não exibe o botão quando existem apenas 4 certificados ou menos
+        if (filteredCertificates.length <= CERTIFICATES_LIMIT) {
+            toggleCertificatesButton.classList.add('is-hidden');
+            return;
+        }
 
-        const totalPages = Math.ceil(
-            filteredCertificates.length / certificatesPerPage
+        toggleCertificatesButton.classList.remove('is-hidden');
+
+        toggleCertificatesButton.textContent = showAllCertificates
+            ? 'ESCONDER CERTIFICADOS'
+            : 'VER TODOS OS CERTIFICADOS';
+
+        toggleCertificatesButton.setAttribute(
+            'aria-expanded',
+            String(showAllCertificates)
         );
-
-        if (totalPages <= 1) return;
-
-        for (let page = 1; page <= totalPages; page++) {
-            const button = document.createElement('button');
-
-            button.type = 'button';
-            button.textContent = page;
-
-            button.setAttribute(
-                'aria-label',
-                `Ir para a página ${page}`
-            );
-
-            if (page === currentPage) {
-                button.classList.add('active');
-                button.setAttribute('aria-current', 'page');
-            }
-
-            button.addEventListener('click', () => {
-                currentPage = page;
-                renderCertificates();
-            });
-
-            pageNumbers.appendChild(button);
-        }
     }
 
-    function updateCertificateButtons() {
-        const totalPages = Math.ceil(
-            filteredCertificates.length / certificatesPerPage
-        );
-
-        if (certificatesPrevButton) {
-            certificatesPrevButton.disabled =
-                currentPage === 1 || totalPages <= 1;
-        }
-
-        if (certificatesNextButton) {
-            certificatesNextButton.disabled =
-                currentPage === totalPages || totalPages <= 1;
-        }
-    }
-
+    // Filtros por ano
     yearFilters.forEach(button => {
         button.addEventListener('click', () => {
             yearFilters.forEach(item => {
@@ -324,38 +290,26 @@ if (certificatesList) {
             });
 
             button.classList.add('is-active');
+
             selectedYear = button.dataset.year;
 
-            filterCertificates();
+            // Sempre retorna à exibição inicial ao trocar o filtro
+            showAllCertificates = false;
+
+            updateCertificates();
         });
     });
 
-    certificatesPrevButton?.addEventListener('click', () => {
-        if (currentPage > 1) {
-            currentPage--;
-            renderCertificates();
-        }
+    // Botão Ver todos / Esconder certificados
+    toggleCertificatesButton?.addEventListener('click', () => {
+        showAllCertificates = !showAllCertificates;
+
+        updateCertificates();
     });
 
-    certificatesNextButton?.addEventListener('click', () => {
-        const totalPages = Math.ceil(
-            filteredCertificates.length / certificatesPerPage
-        );
-
-        if (currentPage < totalPages) {
-            currentPage++;
-            renderCertificates();
-        }
-    });
-
-    renderCertificates();
+    // Inicialização
+    updateCertificates();
 }
-
-
-// ==============================
-// CARROSSEL DE EXPERIÊNCIAS
-// ==============================
-
 
 // ==============================
 // CARROSSEL DE EXPERIÊNCIAS
