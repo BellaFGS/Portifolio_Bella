@@ -226,7 +226,6 @@ if (certificatesList) {
 
     let selectedYear = 'all';
     let showAllCertificates = false;
-
     let filteredCertificates = [...allCertificates];
 
     function updateCertificates() {
