@@ -234,6 +234,36 @@ img { display: block; max-width: 100%; }
    CERTIFICADOS
    ============================== */
 
+.certificates-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.toggle-certificates {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.toggle-certificates:hover {
+    background: var(--panel);
+    color: var(--yellow);
+    border-color: var(--yellow);
+}
+
+.toggle-certificates.is-hidden {
+    display: none;
+}
+
 .learning-section { border-top: 1px solid var(--line); }
 .year-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
 .year-filter { border: 1px solid currentColor; background: transparent; color: inherit; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 0.85rem; cursor: pointer; transition: 0.2s ease; }
@@ -247,13 +277,13 @@ img { display: block; max-width: 100%; }
 .learning-row h3 { margin: 4px 0 4px; font-size: 15px; letter-spacing: -0.03em; }
 .learning-row time { font: 9px var(--mono); color: var(--muted); }
 .learning-row > b { font: 8px var(--mono); color: var(--yellow); font-weight: 400; text-align: right; }
-.pagination {display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 28px; }
+/* .pagination {display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 28px; }
 .pagination-numbers { display: flex; align-items: center; gap: 6px; }
 .pagination button { border: 1px solid var(--line); background: var(--panel); color: var(--text); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-family: inherit; font-size: 12px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
 .pagination button:hover:not(:disabled) { background: var(--panel-2); color: var(--yellow); border-color: var(--yellow); transform: translateY(-2px); }
 .pagination button.active { background: var(--yellow); color: var(--bg); border-color: var(--yellow); font-weight: 700; }
 .pagination button:disabled { opacity: 0.3; cursor: default; }
-.pagination-arrow { font-size: 15px !important; }
+.pagination-arrow { font-size: 15px !important; } */
 
 /* ==============================
    CONTATO
